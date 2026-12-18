@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Crow's Nest",
   "short_name": "Crow's Nest",
-  "version": "0.4.7",
+  "version": "0.4.8",
   "description": "Keeps watch while you browse: blurs your location for sites that ask, grades each site A+ to F, keeps your passwords to the sites they belong to, and spots copies of sign-in pages.",
   "author": "Hard Keel",
   "homepage_url": "https://crowsnest.hardkeel.com/",

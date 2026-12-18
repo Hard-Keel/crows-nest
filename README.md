@@ -1,4 +1,4 @@
-# Crow's Nest (Firefox, Chrome and Edge, version 0.4.7)
+# Crow's Nest (Firefox, Chrome and Edge, version 0.4.8)
 
 Keeps watch while you browse. Its checks run entirely inside the browser:
 

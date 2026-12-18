@@ -8,6 +8,12 @@ const $ = (id) => document.getElementById(id);
 // with larger type and buttons.
 if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("mobile");
 
+// The footer names this build's version, read from the manifest so every build shows its own.
+try {
+  const v = (globalThis.browser || globalThis.chrome).runtime.getManifest().version;
+  if (v) $("cn-version").textContent = " " + v;
+} catch { /* the footer still reads well without it */ }
+
 const GROUPS = {
   mlkem768x25519: "X25519 with ML-KEM-768",
   x25519mlkem768: "X25519 with ML-KEM-768",
