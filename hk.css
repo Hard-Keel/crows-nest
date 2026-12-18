@@ -1,0 +1,59 @@
+/* Copyright 2026 Hard Keel (https://hardkeel.com) */
+/* SPDX-License-Identifier: LicenseRef-PolyForm-Shield-1.0.0 */
+/* Crow's Nest. Tokens, type and controls from the Hard Keel style guide (dark), shared with Benthic and Breakwater. */
+@font-face { font-family: "Inter"; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); }
+
+:root {
+  --bg: #0a0e12; --panel: #0f151b; --panel2: #121a21; --fg: #eef2f5; --body: #c9d2d9; --muted: #8f9da9; --faint: #5f6b75;
+  --teal: #5aa99d; --hover: #6bbaae; --amber: #d9a35b; --red: #d9776b; --sky: #8fb3d9;
+  --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.12); --tint: rgba(90,169,157,.06); --tint-line: rgba(90,169,157,.55);
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --accent: var(--teal);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--teal); text-decoration: none; cursor: pointer; } a:hover { color: var(--hover); }
+button, input, select { font: inherit; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+input[type=checkbox] { accent-color: var(--teal); width: 16px; height: 16px; margin: 2px 0 0; flex: none; }
+[hidden] { display: none !important; }
+p { margin: 0; }
+
+.eyebrow { margin: 0; font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--teal); }
+.label { margin: 0; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+.mono { font-family: var(--mono); }
+
+.btn { height: 34px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: var(--fg); font-size: 13.5px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: rgba(255,255,255,.24); }
+.btn.primary { background: var(--teal); border-color: var(--teal); color: var(--bg); font-weight: 600; }
+.btn.primary:hover { background: var(--hover); border-color: var(--hover); }
+.btn.quiet { border-color: transparent; color: var(--muted); padding: 0 10px; } .btn.quiet:hover { color: var(--fg); }
+.btn.danger { border-color: rgba(217,119,107,.6); color: var(--red); } .btn.danger:hover { border-color: var(--red); }
+.btn:disabled { opacity: .45; cursor: default; }
+.link { all: unset; color: var(--teal); cursor: pointer; font-size: 13px; } .link:hover { color: var(--hover); }
+.link:focus-visible { outline: 2px solid var(--teal); }
+
+.field { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: var(--fg); font-size: 13.5px; min-width: 0; }
+.field:focus { outline: none; border-color: var(--teal); }
+select.field { padding-right: 30px; appearance: none; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238f9da9' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center; cursor: pointer; }
+select.field option { background: var(--panel); color: var(--fg); }
+
+.light { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; background: var(--faint); }
+.light.green { background: var(--teal); }
+.light.yellow { background: var(--amber); border-radius: 1px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.light.red { background: var(--red); }
+
+/* The street map (streetmap.js) fills the same box as the offline map. */
+.street { position: absolute; inset: 0; }
+.street .maplibregl-canvas { cursor: grab; }
+.street .maplibregl-ctrl-attrib { background: rgba(10, 14, 18, .82); color: #8f9da9; font: 10px/1.4 Inter, system-ui, sans-serif; }
+.street .maplibregl-ctrl-attrib a { color: #8f9da9; }
+.street .maplibregl-ctrl-attrib-button { filter: invert(.75); background-color: transparent; }
+.street .maplibregl-ctrl-attrib.maplibregl-compact { background: rgba(10, 14, 18, .82); }

@@ -1,0 +1,103 @@
+{
+  "manifest_version": 3,
+  "name": "Crow's Nest",
+  "short_name": "Crow's Nest",
+  "version": "0.4.7",
+  "description": "Keeps watch while you browse: blurs your location for sites that ask, grades each site A+ to F, keeps your passwords to the sites they belong to, and spots copies of sign-in pages.",
+  "author": "Hard Keel",
+  "homepage_url": "https://crowsnest.hardkeel.com/",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "storage",
+    "notifications",
+    "alarms",
+    "declarativeNetRequestWithHostAccess",
+    "contextMenus",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "vendor/noble.js",
+      "lookalike.js",
+      "memory.js",
+      "secrets.js",
+      "mimicry.js",
+      "redqueen.js",
+      "grade.js",
+      "feed.js",
+      "reports.js",
+      "lookout.js",
+      "supporter.js",
+      "ink.js",
+      "ink-bg.js",
+      "mousewatch.js",
+      "pagescripts.js",
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "ink-bridge.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "secrets.js",
+        "mimicry.js",
+        "sentinel.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Crow's Nest",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/toolbar/none-16.png",
+      "32": "icons/toolbar/none-32.png",
+      "48": "icons/toolbar/none-48.png"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "crowsnest@hardkeel.com",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "optional_permissions": [
+    "privacy"
+  ],
+  "options_ui": {
+    "page": "ink.html",
+    "open_in_tab": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "crowsnest-vendor",
+  "private": true,
+  "description": "Builds vendor/noble.js, the signature checks Crow's Nest uses to verify its signed feed.",
+  "license": "LicenseRef-PolyForm-Shield-1.0.0",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "@noble/curves": "2.5.0",
+    "@noble/post-quantum": "0.8.0"
+  },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

@@ -1,0 +1,134 @@
+/* Copyright 2026 Hard Keel (https://hardkeel.com) */
+/* SPDX-License-Identifier: LicenseRef-PolyForm-Shield-1.0.0 */
+/* The Crow's Nest menu, in the Benthic and Breakwater look. Tokens come from hk.css. */
+/* A tight menu: small margins and gaps, so the cards and the map picker fit without scrolling. */
+body { width: 330px; padding: 8px 10px 7px; font-size: 13px; line-height: 1.38; display: flex; flex-direction: column; gap: 6px; }
+.view { display: flex; flex-direction: column; gap: 6px; }
+.top { display: flex; align-items: center; gap: 8px; padding: 0 2px; }
+.brand { font-weight: 600; letter-spacing: .3em; font-size: 12px; }
+.thanks { margin-left: auto; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 2px 9px; }
+.host { margin: -3px 2px 0; font-family: var(--mono); font-size: 12px; color: var(--muted); word-break: break-all; }
+.card { display: flex; flex-direction: column; gap: 5px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.card h2 { margin: 0; font-size: 13.5px; font-weight: 600; }
+.text { color: var(--body); }
+.sub { font-size: 12px; color: var(--muted); }
+.first { padding: 0 4px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.gap { margin-top: 4px; }
+
+.gradeline { display: flex; align-items: center; gap: 12px; }
+.letter { font-size: 26px; font-weight: 600; line-height: 1; min-width: 40px; text-align: center; flex: none; letter-spacing: -.02em; }
+.more { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); }
+.more li { padding-left: 12px; position: relative; }
+.more li::before { content: ""; position: absolute; left: 0; top: .62em; width: 4px; height: 1px; background: var(--faint); }
+
+.big { display: flex; align-items: center; gap: 9px; font-weight: 500; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--faint); flex: none; }
+.dot.pq { background: var(--teal); }
+.dot.encrypted, .dot.unread { background: var(--teal); opacity: .55; }
+.dot.classic { background: var(--amber); border-radius: 1px; clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 11px; height: 10px; }
+.dot.none { background: var(--red); }
+
+.alarm { border-color: rgba(217,119,107,.6); background: rgba(217,119,107,.06); }
+.alarm h2 { color: var(--red); }
+.alarm.caution { border-color: rgba(217,163,91,.6); background: rgba(217,163,91,.06); }
+.alarm.caution h2 { color: var(--amber); }
+.alarm .btn { align-self: flex-start; }
+
+.ask { border-color: var(--tint-line); background: var(--tint); }
+.card .field { width: 100%; height: 30px; font-size: 12.5px; }
+/* The location guard: one switch for the whole browser, and exact or about 1 km away. */
+.loc { display: flex; align-items: center; gap: 8px; }
+.loc .field { width: auto; flex: 1; min-width: 0; height: 28px; }
+.loc-state { font-size: 12px; font-weight: 600; color: var(--teal); white-space: nowrap; }
+.loc.off .loc-state { color: var(--muted); }
+.loc-word { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-left: 4px; }
+.loc.off .field { opacity: .5; }
+.flip { all: unset; flex: none; position: relative; width: 34px; height: 18px; border-radius: 999px; cursor: pointer; background: var(--teal); box-shadow: 0 0 0 1px var(--tint-line); transition: background .15s; }
+.flip .knob { position: absolute; top: 2px; left: 18px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .15s; }
+.flip[aria-checked="false"] { background: var(--line2); }
+.flip[aria-checked="false"] .knob { left: 2px; background: var(--muted); }
+.flip:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.btn { height: 30px; padding: 0 13px; font-size: 12.5px; }
+#keyform { display: flex; gap: 6px; }
+#keyform .field { flex: 1; font-size: 12.5px; }
+
+/* The per-site switch: a big round button at the top, centered on a dark field so it stands
+   out. The Crow's Nest mark fills it: teal with the rings turning slowly, as on hardkeel.com,
+   when the guards run here; a still gray mark when they're off for this site. The line under
+   it says which. */
+.switchcard { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 12px 8px; border-radius: 12px; background: #05080b; border: 1px solid var(--line); }
+.guard { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.power { all: unset; box-sizing: border-box; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #05080b; background: var(--teal); box-shadow: 0 0 0 4px #05080b, 0 0 0 5px var(--tint-line), 0 0 28px rgba(90,169,157,.45), inset 0 -3px 0 rgba(0,0,0,.2); transition: color .15s, background .15s, box-shadow .15s, transform .05s; margin-bottom: 5px; }
+.power svg { width: 60px; height: 60px; display: block; }
+.power svg .orbit { transform-box: view-box; transform-origin: 32px 32px; }
+.power[aria-pressed="true"] .o1 { animation: hkspin 24s linear infinite; }
+.power[aria-pressed="true"] .o2 { animation: hkspin 17s linear infinite reverse; }
+.power[aria-pressed="true"] .o3 { animation: hkspin 12s linear infinite; }
+@keyframes hkspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .power svg .orbit { animation: none !important; } }
+.power:hover { background: var(--hover); }
+.power:active { transform: translateY(1px); }
+.power:focus-visible { outline: 2px solid var(--teal); outline-offset: 5px; }
+.power[aria-pressed="false"] { color: var(--muted); background: #0d1318; box-shadow: 0 0 0 4px #05080b, 0 0 0 5px var(--line2), inset 0 -3px 0 rgba(0,0,0,.3); }
+.power[aria-pressed="false"]:hover { color: var(--body); box-shadow: 0 0 0 4px #05080b, 0 0 0 5px var(--muted); }
+.guard-line { margin: 0; text-align: center; }
+.guard-state { font-weight: 600; color: var(--teal); }
+.guard.off .guard-state { color: var(--amber); }
+.guard-hint { font-size: 11.5px; color: var(--muted); margin-left: 4px; }
+.guard-what { margin: 0; font-size: 11.5px; line-height: 1.35; color: var(--muted); text-align: center; }
+/* The site block: grade, name and connection together. */
+.site .gradeline { display: flex; align-items: center; gap: 12px; }
+.site-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.site .host { margin: 0; color: var(--fg); font-size: 12.5px; }
+.conn { margin: 0; display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--body); }
+.conn .dot { width: 8px; height: 8px; }
+.conn .dot.classic { width: 9px; height: 8px; }
+/* Details: what the page tried to read and its location requests, closed by default. */
+.diag { gap: 6px; }
+.diag summary { cursor: pointer; font-size: 12px; color: var(--muted); list-style: revert; }
+.diag summary:hover { color: var(--body); }
+.diag:not([open]) { padding-top: 7px; padding-bottom: 7px; }
+.card.tight { gap: 2px; }
+.flip:disabled { cursor: default; opacity: .45; }
+.log ol { margin: 5px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--body); }
+#peek-list { color: var(--body); }
+
+footer { padding: 0 4px; font-size: 11px; line-height: 1.35; color: var(--muted); }
+footer p { margin: 0; }
+footer .theme-link { margin-left: 8px; }
+footer a { color: var(--muted); text-decoration: underline; text-decoration-color: rgba(255,255,255,.2); text-underline-offset: 3px; }
+footer a:hover { color: var(--body); }
+footer a:first-child { color: var(--teal); text-decoration-color: var(--teal); }
+
+/* The spot picker: a small map inside the menu, with search, zoom and the two actions. */
+#pick-site { text-transform: none; letter-spacing: 0; font-size: 11.5px; color: var(--fg); }
+.find .field { width: 100%; height: 30px; font-size: 12.5px; }
+.hits { list-style: none; margin: -3px 0 0; padding: 3px; border: 1px solid var(--line2); border-radius: 10px; background: var(--panel); }
+.hits button { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; gap: 8px; padding: 5px 8px; border-radius: 7px; cursor: pointer; font-size: 12.5px; }
+.hits button:hover, .hits button:focus-visible { background: rgba(255,255,255,.05); outline: none; }
+.hits span { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+.mapbox { position: relative; height: 250px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0b1218; }
+#pick-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+#pick-map.dragging { cursor: grabbing; }
+#pick-map:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+.zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 5px; }
+.round { all: unset; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line2); border-radius: 50%; background: rgba(15,21,27,.92); color: var(--fg); font-size: 16px; cursor: pointer; }
+.round:hover { border-color: var(--teal); } .round:focus-visible { outline: 2px solid var(--teal); }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: var(--muted); letter-spacing: .1em; }
+.said { font-size: 12px; color: var(--teal); } .said.warn { color: var(--amber); } .said:empty { display: none; }
+
+/* Supporter theme: deep harbor blue with brass. The same layout, and every check unchanged. */
+body.supporter { --bg: #0b1624; --panel: #12223a; --line: rgba(214,178,94,.22); --line2: rgba(214,178,94,.3); --fg: #f3efe4; --body: #dcd6c8; --muted: #a3abb8; --accent: #d6b25e; }
+body.supporter .brand { color: var(--accent); }
+body.supporter .card { box-shadow: inset 0 1px 0 rgba(214,178,94,.12); }
+
+/* Firefox for Android: the menu is a full-width sheet with touch-sized controls. */
+.mobile body { width: auto; font-size: 15.5px; padding: 18px; }
+.mobile .sub, .mobile .more, .mobile footer { font-size: 14px; }
+.mobile .power { width: 108px; height: 108px; }
+.mobile .power svg { width: 80px; height: 80px; }
+.mobile .btn, .mobile .field, .mobile .card .field, .mobile .find .field { height: 44px; }
+.mobile .mapbox { height: 52vh; }
+.mobile .round { width: 40px; height: 40px; }

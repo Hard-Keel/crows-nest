@@ -1,0 +1,28 @@
+Crow's Nest
+Copyright 2026 Hard Keel (https://hardkeel.com)
+
+Crow's Nest is a trademark of Hard Keel.
+
+Source available under the PolyForm Shield License 1.0.0 (LICENSE.md). You may read
+it, check that it does nothing it shouldn't, and use it, but not in a product that
+competes with Hard Keel. Credit Hard Keel when you reuse it.
+
+Map and place data in ink/:
+- Country and US state outlines from Natural Earth (naturalearthdata.com) and the US
+  Census Bureau, by way of the world-atlas and us-atlas packages. Public domain.
+- Town names and positions from GeoNames (geonames.org), licensed under the Creative
+  Commons Attribution 4.0 License (creativecommons.org/licenses/by/4.0/). Simplified to
+  towns of 5,000 people or more, with positions rounded to three decimals.
+
+Typefaces in fonts/:
+- Inter, copyright The Inter Project Authors, and IBM Plex Mono, copyright IBM Corp.,
+  both under the SIL Open Font License 1.1 (fonts/Inter-OFL.txt, fonts/IBMPlexMono-OFL.txt).
+
+Street map in vendor/maplibre/:
+- MapLibre GL JS 6.22.0, copyright MapLibre contributors and Mapbox, Inc., under the
+  BSD 3-Clause License (vendor/maplibre/LICENSE.txt). maplibre-gl-worker.mjs is changed
+  by Hard Keel: its loader for outside scripts is turned off. The other files are as
+  published.
+- Map pictures from OpenFreeMap (openfreemap.org), built with OpenMapTiles
+  (openmaptiles.org) from OpenStreetMap data, (c) OpenStreetMap contributors, under the
+  Open Database License (openstreetmap.org/copyright). The credit shows on the map.

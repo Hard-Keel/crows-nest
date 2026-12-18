@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Copyright 2026 Hard Keel (https://hardkeel.com) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crow's Nest: location</title>
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="hk.css">
+<link rel="stylesheet" href="ink.css">
+</head>
+<body>
+<header class="bar">
+  <img src="icons/icon-48.png" alt="" width="22" height="22"><span class="brand">CROW&rsquo;S NEST</span>
+</header>
+<main>
+  <div class="head">
+    <p class="eyebrow">Location</p>
+    <h1>Choose where sites see you</h1>
+    <p id="lede" class="lede">Every site that asks for your location gets the spot you pick here. Map pictures come from OpenFreeMap, which keeps no visitor addresses, and Crow&rsquo;s Nest doesn&rsquo;t send it your real location.</p>
+  </div>
+
+  <div class="work">
+    <section class="mapbox" aria-label="Map">
+      <canvas id="map" tabindex="0" aria-label="Map. Drag to move, scroll, pinch or double-click to zoom where you point, tap to drop a pin. Arrow keys move, plus and minus zoom, Enter drops a pin in the middle."></canvas>
+      <div class="zoom"><button id="zin" class="round" type="button" aria-label="Zoom in">+</button><button id="zout" class="round" type="button" aria-label="Zoom out">&minus;</button></div>
+      <p id="credit" class="credit">Map: Natural Earth and US Census (public domain). Place names: GeoNames (CC BY 4.0).</p>
+      <p id="loading" class="loading mono">Loading the map</p>
+    </section>
+
+    <aside class="side">
+      <form id="find" class="find" autocomplete="off">
+        <input id="q" class="field" type="search" placeholder="Find a town, or paste coordinates" aria-label="Find a town, or paste coordinates" maxlength="80" spellcheck="false">
+      </form>
+      <ul id="hits" class="hits" hidden></ul>
+
+      <div id="pinned" class="panel" hidden>
+        <p class="label">Pin</p>
+        <input id="pin-name" class="field name" type="text" maxlength="40" aria-label="Name for this spot">
+        <p id="pin-where" class="mono small muted"></p>
+        <div class="acts">
+          <button id="use" class="btn primary" type="button">Send this spot to every site</button>
+          <button id="fav" class="btn" type="button">Save as favorite</button>
+        </div>
+        <p id="said" class="said" role="status"></p>
+      </div>
+      <p id="hint" class="hint muted small">Tap the map to drop a pin, or search for a town.</p>
+
+      <div class="panel">
+        <div class="row"><p class="label">Favorites</p><p id="fav-count" class="mono small muted"></p></div>
+        <ul id="favs" class="favs"></ul>
+        <p id="fav-empty" class="muted small">Save up to five spots you use often, such as home or work.</p>
+      </div>
+
+      <div class="panel">
+        <p class="label">Location guard</p>
+        <div class="loc"><button id="guard" class="flip" type="button" role="switch" aria-checked="true" aria-labelledby="guard-label"><span class="knob"></span></button><span id="guard-label" class="loc-state"><span id="guard-state">On for every site</span></span></div>
+        <select id="near" class="field" aria-label="Send the spot exactly, or about 1 km away"></select>
+        <p id="now" class="small muted"></p>
+        <label class="set"><input id="elastic" type="checkbox"><span><b>Blur wider where few people live</b><span class="help">Only when no spot is chosen and sites get a spot about 1 km from you.</span></span></label>
+      </div>
+
+      <div class="panel">
+        <p class="label">Other guards</p>
+        <label class="set"><input id="webrtc" type="checkbox"><span><b>Seal your home address from video calls</b><span class="help">Calls still work. Sites stop seeing the address your internet provider gave you.</span></span></label>
+        <label class="set"><input id="sensors" type="checkbox"><span><b>Give every site the same battery and connection</b><span class="help">Sites see a charged battery and a fast connection, as most people have.</span></span></label>
+        <label class="set"><input id="peek" type="checkbox"><span><b>Note what each page tries to read</b><span class="help">Shown in the menu for each site. Kept in your browser.</span></span></label>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="ink.js"></script>
+<script src="inkmap.js"></script>
+<script src="inkview.js"></script>
+<script src="streetmap.js"></script>
+<script src="ink-ui.js"></script>
+</body>
+</html>

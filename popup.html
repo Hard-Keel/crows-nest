@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Copyright 2026 Hard Keel (https://hardkeel.com) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="hk.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="top"><img src="icons/icon-48.png" alt="" width="20" height="20"><span class="brand">CROW&rsquo;S NEST</span><span id="thanks" class="thanks" hidden>Supporter</span></header>
+<div id="main-view" class="view">
+<section id="site-switch" class="switchcard" hidden>
+  <div class="guard">
+    <button id="ink-guard" class="power" type="button" aria-pressed="true" aria-describedby="guard-what">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path class="orbit o1" d="M 53.01 41.35 A 23 23 0 1 1 24.13 10.39"/><path class="orbit o2" d="M 17.43 26.70 A 15.5 15.5 0 1 1 40.89 44.70"/><path class="orbit o3" d="M 29.37 40.08 A 8.5 8.5 0 1 1 36.25 24.64"/><circle cx="32" cy="32" r="2.8" fill="currentColor"/></svg>
+    </button>
+    <p class="guard-line"><span id="guard-state" class="guard-state">On for this site</span> <span id="guard-hint" class="guard-hint">Press to turn off here</span></p>
+  </div>
+  <p id="guard-what" class="guard-what">On blocks session recorders (scripts that capture your mouse, clicks and typing) and fingerprinting on this site. Pause it if a CAPTCHA or the site misbehaves. Geolocation and warnings stay on either way.</p>
+</section>
+
+<section id="alarm" class="card alarm" hidden>
+  <h2 id="alarm-title"></h2>
+  <p id="alarm-reason" class="text"></p>
+  <button id="trust" class="btn" type="button">I know this site</button>
+</section>
+
+<section id="sitecard" class="card site">
+  <div class="gradeline">
+    <span id="grade-letter" class="letter" hidden></span>
+    <div class="site-text">
+      <p id="host" class="host"></p>
+      <p class="conn"><span id="conn-dot" class="dot"></span><span id="conn-label">Reload the page to check it</span></p>
+    </div>
+  </div>
+  <p id="grade-why" class="sub" hidden></p>
+  <p id="peeks" class="sub" hidden><span class="label">Tried to read</span> <span id="peek-sum"></span></p>
+</section>
+
+<section id="herd" class="card" hidden>
+  <div class="loc">
+    <button id="herd-block" class="flip" type="button" role="switch" aria-checked="true" aria-label="Block known herd threats"><span class="knob"></span></button>
+    <span class="loc-state">Block known herd threats</span>
+  </div>
+  <p id="herd-what" class="sub">Stops a page when many users flag it and this computer&rsquo;s checks agree. Off: you get the warning and decide.</p>
+</section>
+
+<section id="ink" class="card" hidden>
+  <div class="row">
+    <div class="loc">
+      <button id="ink-on" class="flip" type="button" role="switch" aria-checked="true" aria-label="Location guard"><span class="knob"></span></button>
+      <span class="loc-state">Location guard <span id="ink-on-label" class="loc-word">On</span></span>
+    </div>
+    <button id="ink-map" class="link" type="button">Choose on the map</button>
+  </div>
+  <div class="loc">
+    <button id="ink-near" class="flip" type="button" role="switch" aria-checked="false" aria-label="1 km Location Randomization"><span class="knob"></span></button>
+    <span id="ink-near-label" class="loc-state">1 km Location Randomization</span>
+  </div>
+  <p id="ink-says" class="text"></p>
+</section>
+
+<details id="diag" class="card diag">
+  <summary>Details</summary>
+  <p id="conn-detail" class="sub"></p>
+  <p id="peeks-all" class="sub" hidden><span class="label">Tried to read</span> <span id="peek-list"></span></p>
+  <div id="ink-log" class="log" hidden>
+    <p id="ink-log-sum" class="label">Location requests on this page</p>
+    <ol id="ink-log-list"></ol>
+  </div>
+</details>
+
+<p id="first" class="sub first" hidden>First time you&rsquo;ve visited this site.</p>
+
+<section id="ask" class="card ask" hidden>
+  <h2 id="ask-title"></h2>
+  <p id="ask-text" class="sub"></p>
+  <div class="acts"><button id="ask-yes" class="btn primary" type="button"></button><button id="ask-later" class="btn quiet" type="button">Not now</button></div>
+</section>
+
+<section id="theme" class="card" hidden>
+  <p class="label">Supporter theme</p>
+  <p class="sub">An alternate look for Crow&rsquo;s Nest for one year. Pay what you want. Every check stays free either way.</p>
+  <div class="acts"><button id="unlock" class="btn primary" type="button">Support Crow&rsquo;s Nest</button></div>
+  <form id="keyform"><input id="key" class="field" type="text" placeholder="Or enter the key from your receipt" autocomplete="off" spellcheck="false" maxlength="200"><button class="btn" type="submit">Use key</button></form>
+  <p id="theme-msg" class="sub" hidden></p>
+</section>
+
+<footer>
+  <p>Crow&rsquo;s Nest downloads threat lists and map tiles, and tracks nothing about your browsing. Code open to review at <a href="https://crowsnest.hardkeel.com/" target="_blank" rel="noopener">hardkeel.com</a>.<a id="theme-link" class="theme-link" href="#" hidden>Support Crow&rsquo;s Nest</a></p>
+</footer>
+</div>
+
+<div id="pick" class="view pick" hidden>
+  <div class="row"><p class="label">Geolocation for every site</p><button id="pick-back" class="link" type="button">Back</button></div>
+  <form id="pick-find" class="find" autocomplete="off">
+    <input id="pick-q" class="field" type="search" placeholder="Find a town, or paste coordinates" aria-label="Find a town, or paste coordinates" maxlength="80" spellcheck="false">
+  </form>
+  <ul id="pick-hits" class="hits" hidden></ul>
+  <div class="mapbox">
+    <canvas id="pick-map" tabindex="0" aria-label="Map. Drag to move, scroll or double-click to zoom where you point, tap to drop a pin. Arrow keys move, plus and minus zoom, Enter drops a pin in the middle."></canvas>
+    <div class="zoom"><button id="pick-zin" class="round" type="button" aria-label="Zoom in">+</button><button id="pick-zout" class="round" type="button" aria-label="Zoom out">&minus;</button></div>
+    <p id="pick-loading" class="loading mono">Loading the map</p>
+  </div>
+  <p id="pick-where" class="sub">Tap the map to drop a pin, or search for a town.</p>
+  <div class="acts"><button id="pick-use" class="btn primary" type="button" disabled>Use this location</button><button id="pick-fav" class="btn" type="button" disabled>Save as favorite</button></div>
+  <p id="pick-said" class="said" role="status"></p>
+  <p class="sub"><a id="pick-all" href="#">Open the full map</a></p>
+</div>
+<script src="ink.js"></script>
+<script src="inkmap.js"></script>
+<script src="inkview.js"></script>
+<script src="streetmap.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
