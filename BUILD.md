@@ -34,10 +34,13 @@
 4. Lint the Firefox build the way Mozilla checks it:
 
    ```
-   npx web-ext lint -s dist\firefox
+   npx web-ext lint --self-hosted -s dist\firefox
    ```
 
-   Expect 0 errors. One warning about innerHTML in `vendor/maplibre` is known and comes from the map library.
+   Expect 0 errors. `--self-hosted` is needed because the manifest names our own update file
+   (`update_url`); without it the linter treats that as an error meant for addons.mozilla.org listings.
+   Sign on the unlisted (self-distributed) channel, the only one that accepts `update_url`.
+   One warning about innerHTML in `vendor/maplibre` is known and comes from the map library.
 
 5. Make the packages:
 

@@ -1,4 +1,4 @@
-# Crow's Nest (Firefox, Chrome and Edge, version 0.4.8)
+# Crow's Nest (Firefox, Chrome and Edge, version 0.4.9)
 
 Keeps watch while you browse. Its checks run entirely inside the browser:
 
@@ -12,6 +12,10 @@ Keeps watch while you browse. Its checks run entirely inside the browser:
   stand-in letters (paypa1, rnicrosoft), letters from another alphabet, or a trusted
   name with sign-in bait around it (paypal-secure-login). A first visit to an imitation
   raises a notification. "I know this site" silences it.
+- **Automatic updates (0.4.9).** Firefox checks crowsnest.hardkeel.com about once a day
+  and installs a newer version only when it carries Mozilla's signature and matches the
+  published SHA-256. Turn it off in about:addons, Crow's Nest, "Allow automatic updates".
+  The Chrome and Edge store builds are updated by their stores.
 - **Supporter theme (0.2).** An alternate look for the popup with a "Supporter" badge,
   unlocked by a pay-what-you-want key from Polar. The key lasts one year. Every check
   stays free.
